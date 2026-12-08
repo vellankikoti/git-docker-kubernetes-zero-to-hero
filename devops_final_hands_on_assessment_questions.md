@@ -107,8 +107,8 @@
 
 ## Section C: Docker Hands-On (30 Marks)
 
-### Q1. Container Lifecycle & Logs (5 Marks)
-1. Run an `nginx:alpine` container in detached mode named `exam-web`, mapping host port `8081` to container port `80`. *(2 marks)*
+### Q1. Container Lifecycle & Logs (15 Marks)
+1. Run an `nginx:alpine` container in detached mode named `exam-web`, mapping host port `8081` to container port `80`. *(5 marks)*
 
     ```sh
     docker run -d --name exam-web -p 127.0.0.1:8081:80 nginx:alpine
@@ -116,7 +116,7 @@
 
     Started the container in detached mode.
 
-2. Verify the container is running and test it with `curl http://localhost:8081` (or your browser). *(1 mark)*
+2. Verify the container is running and test it with `curl http://localhost:8081` (or your browser). *(5 mark)*
 
     ```sh
     docker ps --filter name=^/exam-web$
@@ -125,7 +125,7 @@
 
     The container was running and served the Nginx welcome page.
 
-3. Display the last 5 lines of logs from `exam-web`. *(2 marks)*
+3. Display the last 5 lines of logs from `exam-web`. *(5 marks)*
 
     ```sh
     docker logs --tail 5 exam-web
@@ -133,8 +133,8 @@
 
     The final access log showed `GET / HTTP/1.1` with status `200`.
 
-### Q2. Exec, Inspect & Cleanup (5 Marks)
-1. Run a command inside the running `exam-web` container to print its hostname. *(2 marks)*
+### Q2. Exec, Inspect & Cleanup (15 Marks)
+1. Run a command inside the running `exam-web` container to print its hostname. *(5 marks)*
 
     ```sh
     docker exec exam-web hostname
@@ -142,7 +142,7 @@
 
     `a7af9af7de4c`
 
-2. Use `docker inspect` to find the container's IP address. *(1 mark)*
+2. Use `docker inspect` to find the container's IP address. *(5 mark)*
 
     ```sh
     docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' exam-web
@@ -150,7 +150,7 @@
 
     `172.17.0.2`
 
-3. Stop and remove `exam-web` cleanly. *(2 marks)*
+3. Stop and remove `exam-web` cleanly. *(5 marks)*
 
     ```sh
     docker stop exam-web && docker rm exam-web
@@ -158,7 +158,7 @@
 
     Stopped and removed `exam-web`.
 
-### Q3. Build & Run a Custom Image (10 Marks)
+### Q3. Build & Run a Custom Image ( Excercise)
 Create a directory `docker-exam` containing an `index.html` file with the text `Hello from DevOps Exam`.
 1. Write a `Dockerfile` using `nginx:alpine` as the base image that copies `index.html` into `/usr/share/nginx/html/index.html` and exposes port `80`. *(4 marks)*
 
@@ -222,7 +222,7 @@ Create a directory `docker-exam` containing an `index.html` file with the text `
 
 ## Section D: Kubernetes Hands-On (50 Marks)
 
-### Q1. Namespaces & Pods (5 Marks)
+### Q1. Namespaces & Pods (10 Marks)
 1. Create a namespace named `exam-ns`. *(1 mark)*
 
     ```sh
@@ -248,7 +248,7 @@ Create a directory `docker-exam` containing an `index.html` file with the text `
 
     `web-pod` was Running at `10.244.0.5`.
 
-### Q2. ConfigMaps & Environment Variables (5 Marks)
+### Q2. ConfigMaps & Environment Variables (10 Marks)
 1. Create a ConfigMap named `app-config` in `exam-ns` with the key-value pair `APP_MODE=exam`. *(2 marks)*
 
     ```sh
@@ -374,7 +374,7 @@ Create a directory `docker-exam` containing an `index.html` file with the text `
 
     The rollback completed and the image was `nginx:1.25-alpine`.
 
-### Q6. Troubleshooting: Break & Fix (10 Marks)
+### Q6. Troubleshooting: Break & Fix ( Excercise)
 Apply the broken manifest below in `exam-ns`, then diagnose and fix **both** issues:
 
 ```yaml
