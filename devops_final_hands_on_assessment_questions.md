@@ -49,17 +49,17 @@
 
 ## Section C: Docker Hands-On (30 Marks)
 
-### Q1. Container Lifecycle & Logs (5 Marks)
-1. Run an `nginx:alpine` container in detached mode named `exam-web`, mapping host port `8081` to container port `80`. *(2 marks)*
-2. Verify the container is running and test it with `curl http://localhost:8081` (or your browser). *(1 mark)*
-3. Display the last 5 lines of logs from `exam-web`. *(2 marks)*
+### Q1. Container Lifecycle & Logs (15 Marks)
+1. Run an `nginx:alpine` container in detached mode named `exam-web`, mapping host port `8081` to container port `80`. *(5 marks)*
+2. Verify the container is running and test it with `curl http://localhost:8081` (or your browser). *(5 mark)*
+3. Display the last 5 lines of logs from `exam-web`. *(5 marks)*
 
-### Q2. Exec, Inspect & Cleanup (5 Marks)
-1. Run a command inside the running `exam-web` container to print its hostname. *(2 marks)*
-2. Use `docker inspect` to find the container's IP address. *(1 mark)*
-3. Stop and remove `exam-web` cleanly. *(2 marks)*
+### Q2. Exec, Inspect & Cleanup (15 Marks)
+1. Run a command inside the running `exam-web` container to print its hostname. *(5 marks)*
+2. Use `docker inspect` to find the container's IP address. *(5 mark)*
+3. Stop and remove `exam-web` cleanly. *(5 marks)*
 
-### Q3. Build & Run a Custom Image (10 Marks)
+### Q3. Build & Run a Custom Image ( Excercise)
 Create a directory `docker-exam` containing an `index.html` file with the text `Hello from DevOps Exam`.
 1. Write a `Dockerfile` using `nginx:alpine` as the base image that copies `index.html` into `/usr/share/nginx/html/index.html` and exposes port `80`. *(4 marks)*
 2. Build the image with the tag `exam-site:v1`. *(3 marks)*
@@ -74,12 +74,12 @@ Create a directory `docker-exam` containing an `index.html` file with the text `
 
 ## Section D: Kubernetes Hands-On (50 Marks)
 
-### Q1. Namespaces & Pods (5 Marks)
+### Q1. Namespaces & Pods (10 Marks)
 1. Create a namespace named `exam-ns`. *(1 mark)*
 2. Inside `exam-ns`, create a Pod named `web-pod` running `nginx:alpine` with the label `app=web`. *(2 marks)*
 3. Verify the Pod is `Running` and display its internal IP address using `-o wide`. *(2 marks)*
 
-### Q2. ConfigMaps & Environment Variables (5 Marks)
+### Q2. ConfigMaps & Environment Variables (10 Marks)
 1. Create a ConfigMap named `app-config` in `exam-ns` with the key-value pair `APP_MODE=exam`. *(2 marks)*
 2. Create a Pod named `cfg-pod` using `busybox` (command: `sleep 3600`) that injects `APP_MODE` from `app-config` as an environment variable. *(2 marks)*
 3. Run `kubectl exec` inside `cfg-pod` to print the value of `APP_MODE`. *(1 mark)*
@@ -99,7 +99,7 @@ Create a directory `docker-exam` containing an `index.html` file with the text `
 2. Monitor the rollout status until complete and check the rollout history. *(3 marks)*
 3. Roll back `showdown-web` to the previous revision and confirm the image is back to `nginx:1.25-alpine`. *(4 marks)*
 
-### Q6. Troubleshooting: Break & Fix (10 Marks)
+### Q6. Troubleshooting: Break & Fix ( Excercise)
 Apply the broken manifest below in `exam-ns`, then diagnose and fix **both** issues:
 
 ```yaml
